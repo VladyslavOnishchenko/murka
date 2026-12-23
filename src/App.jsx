@@ -1,10 +1,13 @@
-import Counter from './components/Counter';
+import {Products} from "./components/Products.jsx";
 
-export default function App() {
-    return (
-        <>
-            <Counter/>
-        </>
+
+export default function App(){
+    return(
+
+        <Products/>
     )
+
 }
+
+
 
