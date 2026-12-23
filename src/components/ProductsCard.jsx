@@ -5,7 +5,17 @@ export function ProductsCard() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
+const handlerFilterProducts = (e)=>{
+    console.log(e.target.value);
+    console.log(products);
+    const searchProducts = products.map((product) => {
+        if (product.title.includes(e.target.value)){
+            console.log(product);
+        }
+    });
+    setProducts(searchProducts);
 
+}
 
     useEffect(() => {
         async function fetchData() {
@@ -20,6 +30,7 @@ export function ProductsCard() {
     }, [])
 
 
+
     return (
         <main className="min-h-screen bg-stone-50 text-stone-950">
             <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
@@ -32,7 +43,7 @@ export function ProductsCard() {
                             <circle cx="10.5" cy="10.5" r="7"/>
                             <path d="m16 16 5 5"/>
                         </svg>
-                        <input type="search" aria-label="Search products" placeholder="Search products..."
+                        <input onChange={(e)=> handlerFilterProducts(e)} type="search" aria-label="Search products" placeholder="Search products..."
                                className="w-full rounded-full border border-stone-200 bg-white py-3 pr-4 pl-12 shadow-sm outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-100"/>
                     </label>
                 </header>
@@ -46,8 +57,8 @@ export function ProductsCard() {
                             <article key={product.id}
                                      className="group flex flex-col rounded-3xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-lg">
                                 <div className="aspect-5/4 overflow-hidden rounded-2xl bg-stone-100">
-                                    <img src={product.thumbnail} alt={product.title} loading="lazy"
-                                         className="size-full object-contain p-4 drop-shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"/>
+                                    {/*<img src={product.thumbnail} alt={product.title} loading="lazy"*/}
+                                    {/*     className="size-full object-contain p-4 drop-shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"/>*/}
                                 </div>
                                 <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
                                     <div className="flex items-center justify-between text-xs">
