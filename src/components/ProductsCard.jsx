@@ -3,17 +3,17 @@ import {useState, useEffect} from 'react';
 
 export function ProductsCard() {
     const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setLoading] = useState(true);
+    const [filteredProducts, setFilteredProducts] = useState([]);
+
 
 const handlerFilterProducts = (e)=>{
-    console.log(e.target.value);
-    console.log(products);
-    const searchProducts = products.map((product) => {
-        if (product.title.includes(e.target.value)){
-            console.log(product);
-        }
-    });
-    setProducts(searchProducts);
+
+    const searchProducts = products.filter((product) => (
+        product.title.toLowerCase().includes(e.target.value.trim().toLowerCase())
+
+    ));
+    setFilteredProducts(searchProducts);
 
 }
 
@@ -21,6 +21,7 @@ const handlerFilterProducts = (e)=>{
         async function fetchData() {
             const {products: productsData} = await productsApi();
             setProducts(productsData);
+            setFilteredProducts(productsData);
             setTimeout(() => {
                 setLoading(false);
             }, 1000)
@@ -47,18 +48,18 @@ const handlerFilterProducts = (e)=>{
                                className="w-full rounded-full border border-stone-200 bg-white py-3 pr-4 pl-12 shadow-sm outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-100"/>
                     </label>
                 </header>
-                {loading ? (
+                {isLoading ? (
                     <p role="status" className="py-20 text-center text-stone-500 motion-safe:animate-pulse">
                         Loading...
                     </p>
                 ) : (
                     <div className="products-card grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {products.map((product) => (
+                        {filteredProducts.map((product) => (
                             <article key={product.id}
                                      className="group flex flex-col rounded-3xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-lg">
                                 <div className="aspect-5/4 overflow-hidden rounded-2xl bg-stone-100">
-                                    {/*<img src={product.thumbnail} alt={product.title} loading="lazy"*/}
-                                    {/*     className="size-full object-contain p-4 drop-shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"/>*/}
+                                    <img src={product.thumbnail} alt={product.title} loading="lazy"
+                                         className="size-full object-contain p-4 drop-shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"/>
                                 </div>
                                 <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
                                     <div className="flex items-center justify-between text-xs">
